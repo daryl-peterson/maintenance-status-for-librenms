@@ -1,0 +1,33 @@
+{
+    "name": "daryl-peterson/wp-librenms-maint",
+    "description": "Display published LibreNMS maintenance notices and progress updates on WordPress.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["wordpress", "librenms", "maintenance", "shortcode"],
+    "authors": [
+        {
+            "name": "Daryl Peterson",
+            "homepage": "https://github.com/daryl-peterson"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "composer/installers": "^2.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        }
+    },
+    "scripts": {
+        "lint": [
+            "@php -l wp-librenms-maint.php",
+            "@php -l notices.php",
+            "@php -l tests/smoke.php"
+        ],
+        "test": [
+            "@lint",
+            "@php tests/smoke.php"
+        ]
+    }
+}

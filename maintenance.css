@@ -1,0 +1,29 @@
+.drp-maint {
+    --dm-ink:#182f3b; --dm-muted:#4b626e; --dm-accent:#076b62;
+    font:inherit; font-size:1rem; line-height:1.55; overflow-wrap:anywhere;
+}
+.drp-maint .dm-card,.drp-maint .dm-empty,.drp-maint .dm-error {
+    margin:1rem 0; background:#fff; color:var(--dm-ink); border:1px solid #d4dfe4;
+    border-radius:14px; padding:clamp(1rem,4vw,1.65rem); text-align:left;
+}
+.drp-maint .dm-empty {display:flex; gap:1rem; align-items:center; background:#f1faf7; border-color:#beded6}
+.drp-maint .dm-empty svg {flex:none; color:var(--dm-accent)}
+.drp-maint .dm-empty strong {font-size:1.14em; font-weight:650}
+.drp-maint .dm-empty p {color:var(--dm-muted); margin:.2rem 0 0}
+.drp-maint .dm-error {background:#fff7e9; border-color:#edd5ab; color:#764007}
+.drp-maint .dm-group h2 {font:inherit; font-size:1.35em; font-weight:650; margin:1.7rem 0 .6rem}
+.drp-maint .dm-head {display:flex; gap:.65rem; flex-wrap:wrap; justify-content:space-between; align-items:center}
+.drp-maint .dm-head h3 {font:inherit; font-size:1.2em; font-weight:650; color:inherit; margin:0; flex:1 1 200px}
+.drp-maint .dm-badge {padding:.23em .8em; border-radius:2em; font-size:.85em; font-weight:650; color:#764007; background:#fff0c7}
+.drp-maint .dm-scheduled {background:#e7f1ff; color:#174f90}
+.drp-maint .dm-completed {background:#dcf5ec; color:#06594f}
+.drp-maint .dm-delayed {background:#ffe8e3; color:#932d12}
+.drp-maint dl {display:grid; grid-template-columns:auto 1fr; gap:.2rem 1rem; font-size:.9em; margin:1rem 0; color:var(--dm-muted)}
+.drp-maint dt,.drp-maint dd {margin:0}
+.drp-maint dt {font-weight:600}
+.drp-maint .dm-progress {padding-left:1rem; margin-top:1rem; border-left:3px solid #1a897f}
+.drp-maint .dm-progress p {margin:.25rem 0 0; white-space:pre-wrap}
+.drp-maint small {color:var(--dm-muted); font-size:.85em}
+.drp-maint summary {cursor:pointer; font-weight:600; color:var(--dm-accent); margin-top:1rem}
+.drp-maint .dm-meta {font-size:.82em; margin-top:1rem; opacity:.8}
+@media(max-width:480px){.drp-maint dl{display:block}.drp-maint dd{margin-bottom:.5rem}.drp-maint .dm-empty{align-items:start}}
