@@ -8,11 +8,19 @@ Display the public notices from librenms-maint v0.0.4 or later. Requires WordPre
 
 WordPress fetches the feed server-side. Use a public HTTPS hostname with no redirects. For local development only, `http://local-wp.org` also accepts `http://local-libre.org/maintenance-status/json`. The feed URL is set by administrators, never by shortcode attributes.
 
-The page uses the WordPress theme and the feed's time zone. It shows current work, scheduled maintenance, and recently completed notices, with expandable progress history. All times use the WordPress date and time formats. Manage notices and publication in LibreNMS.
+The maintenance block uses the feed’s time zone and optional branding. It shows current work, scheduled maintenance, and recently completed notices, with expandable progress history. All times use the WordPress date and time formats. Manage notices and publication in LibreNMS.
 
 Successful responses are cached for 55 seconds and failures for 15 seconds. The browser checks the WordPress REST route `/wp-json/wp-librenms-maint/v1/notices` every minute. Exclude the page and this route from full-page caching so withdrawn notices disappear promptly. If the feed is unavailable or invalid, visitors see an unavailable message.
 
 Deactivation leaves your page and feed setting in place. Remove the shortcode when retiring the plugin.
+
+## Feed and branding settings
+
+In **Settings → LibreNMS Maintenance**, set the public JSON feed URL, then choose which parts of the LibreNMS branding to display. Company name, logo and colors are enabled by default. Click **Save and check feed** to reload the feed and review the saved appearance.
+
+The plugin accepts the embedded PNG supplied by LibreNMS and uses nine colors for the background, cards, text, secondary text, accent, company name, borders, links and timeline. These colors apply only inside the shortcode. Missing names or logos are hidden. Invalid colors fall back to the plugin defaults.
+
+To change the source branding, open **Maintenance → Branding** in LibreNMS. You do not need to upload the logo to WordPress. Changes appear on the next feed refresh.
 
 ## Composer and development
 

@@ -15,6 +15,8 @@ namespace DRP\WPMaint;
 
 defined('ABSPATH') || exit;
 
+require_once __DIR__ . '/branding.php';
+
 const VERSION = '0.0.1';
 const OPTION = 'drp_maint_feed';
 const LOCAL_FEED = 'http://local-libre.org/maintenance-status/json';
@@ -35,10 +37,14 @@ function allowed(string $url): bool
 
 function cache_key(string $url): string
 {
-    return 'drp_maint_' . md5($url);
+    return 'drp_maint_v2_' . md5($url);
 }
 
 add_action('admin_init', function () {
+    register_setting('drp_maint', DISPLAY, [
+        'type' => 'array',
+        'sanitize_callback' => __NAMESPACE__ . '\display_options',
+    ]);
     register_setting('drp_maint', OPTION, [
         'type' => 'string',
         'sanitize_callback' => function ($value) {
@@ -53,8 +59,14 @@ add_action('admin_init', function () {
     ]);
 });
 
+add_filter('plugin_action_links_' . plugin_basename(__FILE__), function ($links) {
+    array_unshift($links, '<a href="' . esc_url(admin_url('options-general.php?page=wp-librenms-maint')) . '">Settings</a>');
+    return $links;
+});
+
 add_action('admin_menu', function () {
-    add_options_page('LibreNMS Maintenance', 'LibreNMS Maintenance', 'manage_options', 'wp-librenms-maint', __NAMESPACE__ . '\settings_page');
+    $screen = add_options_page('LibreNMS Maintenance', 'LibreNMS Maintenance', 'manage_options', 'wp-librenms-maint', __NAMESPACE__ . '\settings_page');
+    add_action('admin_print_styles-' . $screen, __NAMESPACE__ . '\enqueue_styles');
 });
 
 function settings_page(): void
@@ -64,6 +76,7 @@ function settings_page(): void
     }
     $url = get_option(OPTION, '');
     $feed = load_feed();
+    $display = display_options(get_option(DISPLAY, FEATURES));
     ?>
     <div class="wrap">
         <h1>LibreNMS Maintenance</h1>
@@ -74,11 +87,29 @@ function settings_page(): void
             <input type="url" id="drp-maint-url" name="<?php echo esc_attr(OPTION); ?>" class="large-text code"
                 placeholder="https://status.example.org/maintenance-status/json" value="<?php echo esc_attr($url); ?>">
             <p class="description">Use a public HTTPS endpoint without passwords or API tokens. Leave blank to disconnect.</p>
+            <h2>Branding from LibreNMS</h2>
+            <fieldset>
+                <legend class="screen-reader-text">Show these elements in the maintenance shortcode</legend>
+                <?php foreach (FEATURES as $key => $label): ?>
+                    <p><label>
+                        <input type="checkbox" name="<?php echo esc_attr(DISPLAY . '[' . $key . ']'); ?>" value="1" <?php checked($display[$key]); ?>>
+                        <?php echo esc_html($label); ?>
+                    </label></p>
+                <?php endforeach; ?>
+            </fieldset>
+            <p class="description">Colors apply only to the maintenance block. Set the company name, logo and palette in LibreNMS under Maintenance → Branding.</p>
             <?php submit_button('Save and check feed'); ?>
         </form>
         <h2>Connection</h2>
         <p><?php echo esc_html($url === '' ? 'Not configured.' : ($feed === false ? 'Unable to load the version 1 feed. Check the URL and server access.' :
             sprintf('Connected · %d public notices · %s', count($feed['notices']), $feed['timezone']))); ?></p>
+        <?php if ($feed !== false): ?>
+            <?php if (($display['name'] && $feed['branding']['name'] === '') || ($display['logo'] && !$feed['branding']['logo'])): ?>
+                <p class="description">The feed is missing a selected company name or logo. Missing elements are hidden.</p>
+            <?php endif; ?>
+            <h2>Saved appearance</h2>
+            <div class="drp-maint" style="max-width:760px"><?php echo render($feed); ?></div>
+        <?php endif; ?>
         <h2>Display on your site</h2>
         <p>Insert a Shortcode block containing <code>[librenms_maintenance]</code>. The list refreshes every minute.</p>
     </div>
@@ -114,8 +145,11 @@ function parse_feed(string $json): array|false
             }
         }
     }
-    // Keep the WordPress site's own branding and cache only what is displayed.
-    return ['timezone' => $data['timezone'], 'notices' => $data['notices']];
+    return [
+        'timezone' => $data['timezone'],
+        'notices' => $data['notices'],
+        'branding' => branding($data['branding'] ?? []),
+    ];
 }
 
 function load_feed(): array|false
@@ -169,14 +203,19 @@ add_action('rest_api_init', function () {
     ]);
 });
 
+function enqueue_styles(): void
+{
+    wp_enqueue_style('wp-librenms-maint', plugins_url('maintenance.css', __FILE__), [], (string) filemtime(__DIR__ . '/maintenance.css'));
+}
+
 add_action('wp_enqueue_scripts', function () {
     if (is_singular() && has_shortcode((string) get_post_field('post_content', get_queried_object_id()), 'librenms_maintenance')) {
-        wp_enqueue_style('wp-librenms-maint', plugins_url('maintenance.css', __FILE__), [], VERSION);
+        enqueue_styles();
     }
 });
 
 add_shortcode('librenms_maintenance', function () {
-    wp_enqueue_style('wp-librenms-maint', plugins_url('maintenance.css', __FILE__), [], VERSION);
+    enqueue_styles();
     wp_enqueue_script('wp-librenms-maint', plugins_url('maintenance.js', __FILE__), [], VERSION, true);
     return '<div class="drp-maint" data-feed="' . esc_url(rest_url('wp-librenms-maint/v1/notices')) . '">'
         . render(load_feed()) . '</div>';

@@ -41,3 +41,28 @@ check(str_contains($html, '&lt;service&gt;') && !str_contains($html, '<script>')
 check(str_contains($html, 'America/Chicago') && str_contains($html, $at), 'Feed time zone and timestamps');
 $sample['notices'][0]['starts_at'] = 'bad date';
 check(parse_feed($encode($sample)) === false, 'Malformed timestamp rejected');
+
+$logo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+$branded = [
+    'version' => 1, 'timezone' => 'UTC', 'notices' => [],
+    'branding' => ['company_name' => 'Example & <Co>', 'logo' => $logo, 'colors' => array_fill_keys(COLORS, '#123456')],
+];
+$features = FEATURES;
+$filter = static function () use (&$features) { return $features; };
+add_filter('pre_option_' . DISPLAY, $filter);
+$feed = parse_feed($encode($branded));
+$html = render($feed);
+check(str_contains($html, 'Example &amp; &lt;Co&gt;'), 'Company name escaped');
+check(str_contains($html, $logo), 'Embedded PNG displayed');
+check(substr_count($html, '#123456') === 9, 'All nine color settings imported');
+$features = ['name' => '1'];
+$html = render($feed);
+check(str_contains($html, 'Example') && !str_contains($html, $logo) && !str_contains($html, '#123456'), 'Individual branding switches');
+$features = [];
+check(!str_contains(render($feed), 'dm-brand'), 'All branding disabled');
+$features = FEATURES;
+$branded['branding']['logo'] = 'data:image/svg+xml;base64,PHN2Zy8+';
+$branded['branding']['colors'] = ['text' => 'red;display:none', 'unknown' => '#abcdef'];
+$html = render(parse_feed($encode($branded)));
+check(!str_contains($html, 'data:image') && !str_contains($html, 'dm-themed'), 'Invalid logo and palette ignored');
+remove_filter('pre_option_' . DISPLAY, $filter);

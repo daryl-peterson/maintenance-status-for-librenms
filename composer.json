@@ -23,6 +23,7 @@
         "lint": [
             "@php -l wp-librenms-maint.php",
             "@php -l notices.php",
+            "@php -l branding.php",
             "@php -l tests/smoke.php"
         ],
         "test": [

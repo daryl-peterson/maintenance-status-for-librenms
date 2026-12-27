@@ -7,6 +7,7 @@ if ($feed === false) {
     echo '<p class="dm-error" role="status">Maintenance status is temporarily unavailable. Please check back shortly.</p>';
     return;
 }
+[$company, $logo, $style] = display_brand($feed);
 $zone = new \DateTimeZone($feed['timezone']);
 $groups = ['active' => [], 'scheduled' => [], 'completed' => []];
 foreach ($feed['notices'] as $notice) {
@@ -14,6 +15,17 @@ foreach ($feed['notices'] as $notice) {
     $groups[$group][] = $notice;
 }
 ?>
+<div class="dm-surface<?php echo $style ? ' dm-themed' : ''; ?>" style="<?php echo esc_attr($style); ?>">
+<?php if ($company !== '' || $logo): ?>
+    <div class="dm-brand">
+        <?php if ($logo): ?>
+            <img src="<?php echo esc_attr($logo); ?>" alt="<?php echo $company === '' ? 'Company logo' : ''; ?>">
+        <?php endif; ?>
+        <?php if ($company !== ''): ?>
+            <strong><?php echo esc_html($company); ?></strong>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
 <?php if (!$groups['active'] && !$groups['scheduled']): ?>
     <div class="dm-empty">
         <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -63,3 +75,4 @@ foreach ($feed['notices'] as $notice) {
     </section>
 <?php endforeach; ?>
 <p class="dm-meta">All times in <?php echo esc_html($feed['timezone']); ?><span hidden> · Refreshes every minute</span></p>
+</div>
