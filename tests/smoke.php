@@ -66,3 +66,5 @@ $branded['branding']['colors'] = ['text' => 'red;display:none', 'unknown' => '#a
 $html = render(parse_feed($encode($branded)));
 check(!str_contains($html, 'data:image') && !str_contains($html, 'dm-themed'), 'Invalid logo and palette ignored');
 remove_filter('pre_option_' . DISPLAY, $filter);
+
+check(!str_contains($html, 'buymeacoffee.com') && !str_contains($html, 'github.com/daryl-peterson'), 'Support links excluded from public notices');

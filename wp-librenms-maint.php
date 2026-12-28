@@ -80,6 +80,22 @@ function settings_page(): void
     ?>
     <div class="wrap">
         <h1>LibreNMS Maintenance</h1>
+        <aside class="card" aria-label="Plugin author and support" style="display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px">
+            <img src="https://github.com/daryl-peterson.png?size=150" alt="" width="75" height="75"
+                 style="border-radius:50%" referrerpolicy="no-referrer">
+            <div>
+                <strong>Author</strong> · <a href="https://github.com/daryl-peterson" target="_blank" rel="noopener noreferrer">Daryl Peterson</a><br>
+                <strong>Version</strong> · v<?php echo esc_html(VERSION); ?>
+                <div style="margin:8px 0">
+                    <a href="https://buymeacoffee.com/daryl.peterson" target="_blank" rel="noopener noreferrer">
+                        <img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" width="174" height="41"
+                             alt="Buy Me a Coffee" referrerpolicy="no-referrer" style="display:block">
+                    </a>
+                </div>
+                <a href="https://github.com/daryl-peterson/wp-librenms-maint" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                · <a href="https://github.com/sponsors/daryl-peterson" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+            </div>
+        </aside>
         <p>Copy the JSON feed URL from <strong>Maintenance → Branding</strong> in LibreNMS. Only published updates are shown.</p>
         <form method="post" action="options.php">
             <?php settings_fields('drp_maint'); ?>
