@@ -6,8 +6,10 @@
         if (label) label.hidden = false;
     }
     blocks.forEach(showRefresh);
+    let busy = false;
     async function refresh() {
-        if (document.hidden) return;
+        if (document.hidden || busy) return;
+        busy = true;
         let html;
         try {
             const response = await fetch(blocks[0].dataset.feed, {
@@ -18,7 +20,13 @@
             if (typeof data.html !== 'string') throw new Error();
             html = data.html;
         } catch {
-            html = '<p class="dm-error" role="status">Maintenance status is temporarily unavailable. Please check back shortly.</p>';
+            const error = document.createElement('p');
+            error.className = 'dm-error';
+            error.setAttribute('role', 'status');
+            error.textContent = blocks[0].dataset.error;
+            html = error.outerHTML;
+        } finally {
+            busy = false;
         }
         blocks.forEach(block => {
             const next = document.createElement('div');
@@ -32,6 +40,8 @@
             if (focused) block.querySelector('details[data-notice="' + focused + '"] summary')?.focus({preventScroll:true});
         });
     }
-    setInterval(refresh, 60000);
+    const seconds = Number(blocks[0].dataset.interval);
+    if (!seconds || seconds < 30) return;
+    setInterval(refresh, seconds * 1000);
     document.addEventListener('visibilitychange', refresh);
 })();

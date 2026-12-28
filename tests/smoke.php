@@ -1,6 +1,6 @@
 <?php
 // Run against a WordPress installation with the plugin active. No fixtures are saved.
-namespace DRP\WPMaint;
+namespace MaintenanceStatusForLibreNMS;
 
 if (PHP_SAPI !== 'cli') {
     exit;
@@ -26,7 +26,7 @@ foreach (['scheduled', 'working', 'checking', 'delayed', 'completed'] as $index 
     $sample['notices'][] = [
         'id' => $index + 1, 'status' => $status, 'title' => 'Test <service>',
         'starts_at' => $at, 'ends_at' => '2026-12-28T11:00:00-06:00',
-        'completed_at' => $status === 'completed' ? $at : null,
+        'completed_at' => 'completed' === $status ? $at : null,
         'updates' => [
             ['status' => 'working', 'message' => 'Latest <script>alert(1)</script>', 'created_at' => $at],
             ['status' => 'scheduled', 'message' => 'First note', 'created_at' => '2026-12-28T09:00:00-06:00'],
@@ -68,3 +68,14 @@ check(!str_contains($html, 'data:image') && !str_contains($html, 'dm-themed'), '
 remove_filter('pre_option_' . DISPLAY, $filter);
 
 check(!str_contains($html, 'buymeacoffee.com') && !str_contains($html, 'github.com/daryl-peterson'), 'Support links excluded from public notices');
+
+foreach ([0, 30, 60, 120, 300, 600, 900, 17] as $seconds) {
+    $override = static fn () => (string) $seconds;
+    add_filter('pre_option_' . INTERVAL, $override);
+    $expected = 17 === $seconds ? 60 : $seconds;
+    check(interval() === $expected && str_contains(render($feed), 'Refreshes every') === ($expected > 0), "Refresh setting $seconds");
+    remove_filter('pre_option_' . INTERVAL, $override);
+}
+check(!allowed('https://admin:password@example.org/feed'), 'Reject credentials');
+check(!allowed('https://example.org/feed?key=123'), 'Reject URL tokens');
+check(false === parse_feed('{"version":2,"timezone":"UTC","notices":[]}'), 'Reject unsupported feed versions');

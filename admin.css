@@ -1,0 +1,13 @@
+.drp-maint-settings {max-width:1120px}
+.drp-maint-settings .dm-settings-grid {display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:start;margin-top:16px}
+.drp-maint-settings .dm-panel {min-width:0;background:white;border:1px solid #dcdcde;border-radius:6px;padding:22px;margin-bottom:18px}
+.drp-maint-settings h2:first-child {margin-top:0}
+.drp-maint-settings #drp-maint-url {width:100%;margin:8px 0}
+.drp-maint-settings #drp-maint-test {margin-top:10px}
+.drp-maint-settings #drp-maint-result {color:#116553}
+.drp-maint-settings #drp-maint-result.dm-failed {color:#a11717}
+.drp-maint-settings select {display:block;margin:6px 0 25px}
+.drp-maint-settings .dm-support {display:flex;gap:14px;align-items:center}
+.drp-maint-settings .dm-coffee {background:#ffdd72;color:#3a2c04;padding:4px 10px;border-radius:4px;display:inline-block;margin-top:6px;text-decoration:none}
+.drp-maint-settings .submit {margin-bottom:0;padding-bottom:0}
+@media(max-width:920px){.drp-maint-settings .dm-settings-grid{display:block}}

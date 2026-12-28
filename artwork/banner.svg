@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="500" viewBox="0 0 1544 500">
+<rect width="1544" height="500" fill="#102d41"/>
+<g transform="translate(68 76) scale(1.36)">
+<g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#fff" d="M95 54H59Q39 54 39 74V194Q39 214 59 214H197Q217 214 217 194V74Q217 54 197 54H95M40 96H215"/>
+<path stroke="#61e6c9" d="M82 37V68M174 37V68M67 159H99L117 123L139 188L156 151H189"/></g>
+</g><g font-family="DejaVu Sans">
+<text x="466" y="186" font-weight="bold" font-size="82" fill="white">Maintenance Status</text>
+<text x="469" y="285" font-size="74" fill="#61e6c9">for LibreNMS</text>
+<text x="472" y="374" font-size="36" fill="#c5dce5">Scheduled work  ·  Live updates  ·  Recent history</text></g></svg>
