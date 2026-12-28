@@ -60,6 +60,10 @@ Deactivation keeps settings. Deleting the plugin removes its settings and tempor
 4. Completed maintenance with a finish time.
 5. Connection, refresh and branding settings.
 
+== Support development ==
+
+[GitHub Sponsors](https://github.com/sponsors/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
+
 == Changelog ==
 
 = 1.0.0 =

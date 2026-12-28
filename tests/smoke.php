@@ -67,7 +67,7 @@ $html = render(parse_feed($encode($branded)));
 check(!str_contains($html, 'data:image') && !str_contains($html, 'dm-themed'), 'Invalid logo and palette ignored');
 remove_filter('pre_option_' . DISPLAY, $filter);
 
-check(!str_contains($html, 'buymeacoffee.com') && !str_contains($html, 'github.com/daryl-peterson'), 'Support links excluded from public notices');
+check(!str_contains($html, 'buymeacoffee.com') && !str_contains($html, 'github.com/sponsors/') && !str_contains($html, 'github.com/daryl-peterson'), 'Support links excluded from public notices');
 
 foreach ([0, 30, 60, 120, 300, 600, 900, 17] as $seconds) {
     $override = static fn () => (string) $seconds;

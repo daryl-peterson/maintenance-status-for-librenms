@@ -23,4 +23,8 @@ Run `composer validate --strict` and `WP_ROOT=/path/to/wordpress composer test` 
 
 Run `bash scripts/build.sh` from the project root with zip installed. Supply an existing output directory as the first argument if desired. Check the extracted plugin with WordPress Plugin Check before uploading the plugin ZIP. The separate assets ZIP contains the contents of `.wordpress-org/` for the directory's SVN assets folder. The banner and icon sources are in `artwork/`.
 
-GPL-2.0-or-later · [Daryl Peterson](https://github.com/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
+## Support development
+
+[GitHub Sponsors](https://github.com/sponsors/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
+
+GPL-2.0-or-later · [Daryl Peterson](https://github.com/daryl-peterson)
