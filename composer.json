@@ -1,5 +1,5 @@
 {
-    "name": "daryl-peterson/wp-librenms-maint",
+    "name": "daryl-peterson/maintenance-status-for-librenms",
     "description": "Display published LibreNMS maintenance notices and progress updates on WordPress.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",

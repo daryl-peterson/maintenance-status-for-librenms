@@ -4,7 +4,7 @@ Display scheduled work, active maintenance, progress timelines and recent comple
 
 ## Install and configure
 
-1. Upload `maintenance-status-for-librenms.zip` under **Plugins → Add New → Upload Plugin** and activate it. For a checkout of `wp-librenms-maint`, link the checkout to `wp-content/plugins/maintenance-status-for-librenms`.
+1. Upload `maintenance-status-for-librenms.zip` under **Plugins → Add New → Upload Plugin** and activate it. For a checkout of `maintenance-status-for-librenms`, link the checkout to `wp-content/plugins/maintenance-status-for-librenms`.
 2. Copy the public feed URL from **Maintenance → Branding** in LibreNMS. Open **Settings → Maintenance Status for LibreNMS** and enter the direct HTTPS URL ending in `/maintenance-status/json`.
 3. Click **Test Connection** to check the proposed feed without saving. A valid empty feed reports zero notices. Choose the refresh interval and optional company name, embedded logo and colors, then save.
 4. Add `[librenms_maintenance]` to a Shortcode block. Publish the page and check it while signed out.
@@ -13,7 +13,7 @@ Upgrading from the original GitHub version? Deactivate the old plugin before swi
 
 ## Refresh and privacy
 
-The default is 60 seconds. Choose 30 seconds, 1, 2, 5, 10 or 15 minutes, or refresh only on page load. Reload open tabs after changing the interval. Automatic refresh pauses in hidden tabs. Successful responses are cached for five seconds less than the interval (55 seconds in page-load mode). Failures are cached for 15 seconds. Exclude the page and `/wp-json/wp-librenms-maint/v1/notices` from full-page caching.
+The default is 60 seconds. Choose 30 seconds, 1, 2, 5, 10 or 15 minutes, or refresh only on page load. Reload open tabs after changing the interval. Automatic refresh pauses in hidden tabs. Successful responses are cached for five seconds less than the interval (55 seconds in page-load mode). Failures are cached for 15 seconds. Exclude the page and `/wp-json/maintenance-status-for-librenms/v1/notices` from full-page caching.
 
 WordPress fetches the configured public feed server-side. No API credentials are needed. Only publish information intended for everyone. See [readme.txt](readme.txt) for external service details and uninstall behavior. Development HTTP exceptions belong in local configuration and must be restricted to a trusted endpoint.
 

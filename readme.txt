@@ -46,7 +46,7 @@ No. Publish updates and manage alert suppression in LibreNMS. No LibreNMS API to
 
 = Why does the page say status is unavailable? =
 
-Use Test Connection. Verify that the WordPress server can reach the HTTPS URL directly, the certificate is valid, and the response is version 1 JSON smaller than 2 MB. Exclude the status page and /wp-json/wp-librenms-maint/v1/notices from full-page caching.
+Use Test Connection. Verify that the WordPress server can reach the HTTPS URL directly, the certificate is valid, and the response is version 1 JSON smaller than 2 MB. Exclude the status page and /wp-json/maintenance-status-for-librenms/v1/notices from full-page caching.
 
 = What happens when I uninstall? =
 

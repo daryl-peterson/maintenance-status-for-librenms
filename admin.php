@@ -152,7 +152,7 @@ function settings_page(): void {
 			<aside class="dm-panel dm-support">
 				<img src="<?php echo esc_url( plugins_url( 'author.svg', __FILE__ ) ); ?>" width="56" height="56" alt="">
 				<div><a href="https://github.com/daryl-peterson">Daryl Peterson</a> · v<?php echo esc_html( VERSION ); ?><br>
-				<a href="https://github.com/daryl-peterson/wp-librenms-maint"><?php esc_html_e( 'Source on GitHub', 'maintenance-status-for-librenms' ); ?></a> ·
+				<a href="https://github.com/daryl-peterson/maintenance-status-for-librenms"><?php esc_html_e( 'Source on GitHub', 'maintenance-status-for-librenms' ); ?></a> ·
 				<a href="https://github.com/sponsors/daryl-peterson">GitHub Sponsors</a><br>
 				<a class="dm-coffee" href="https://buymeacoffee.com/daryl.peterson"><?php esc_html_e( 'Buy Me a Coffee', 'maintenance-status-for-librenms' ); ?></a></div>
 			</aside>

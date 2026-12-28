@@ -147,27 +147,26 @@ function render( array|false $feed ): string {
 add_action(
 	'rest_api_init',
 	function () {
-		register_rest_route(
-			'wp-librenms-maint/v1',
-			'/notices',
-			array(
-				'methods'             => 'GET',
-				'permission_callback' => '__return_true',
-				'callback'            => function () {
-					$feed = load_feed();
-					return new \WP_REST_Response(
-						array( 'html' => render( $feed ) ),
-						false === $feed ? 503 : 200,
-						array( 'Cache-Control' => 'no-store' )
-					);
-				},
-			)
+		$args = array(
+			'methods'             => 'GET',
+			'permission_callback' => '__return_true',
+			'callback'            => function () {
+				$feed = load_feed();
+				return new \WP_REST_Response(
+					array( 'html' => render( $feed ) ),
+					false === $feed ? 503 : 200,
+					array( 'Cache-Control' => 'no-store' )
+				);
+			},
 		);
+		register_rest_route( 'maintenance-status-for-librenms/v1', '/notices', $args );
+		// Keep refresh working on pages cached before the repository rename.
+		register_rest_route( 'wp-librenms-maint/v1', '/notices', $args );
 	}
 );
 
 function enqueue_styles(): void {
-	wp_enqueue_style( 'wp-librenms-maint', plugins_url( 'maintenance.css', __FILE__ ), array(), VERSION );
+	wp_enqueue_style( 'maintenance-status-for-librenms', plugins_url( 'maintenance.css', __FILE__ ), array(), VERSION );
 }
 
 add_action(
@@ -184,9 +183,9 @@ add_shortcode(
 	function () {
 		enqueue_styles();
 		if ( interval() ) {
-			wp_enqueue_script( 'wp-librenms-maint', plugins_url( 'maintenance.js', __FILE__ ), array(), VERSION, true );
+			wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), VERSION, true );
 		}
-		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( rest_url( 'wp-librenms-maint/v1/notices' ) ) . '">'
+		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( rest_url( 'maintenance-status-for-librenms/v1/notices' ) ) . '">'
 		. render( load_feed() ) . '</div>';
 	}
 );
