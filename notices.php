@@ -19,6 +19,8 @@ function print_notices( array|false $feed ): void {
 		return;
 	}
 	[$company, $logo, $style] = display_brand( $feed );
+	$permalink                = get_permalink();
+	$permalink                = $permalink ? $permalink : './';
 	$zone                     = new \DateTimeZone( $feed['timezone'] );
 	$groups                   = array(
 		'active'    => array(),
@@ -41,7 +43,12 @@ function print_notices( array|false $feed ): void {
 		<?php endif; ?>
 	</div>
 <?php endif; ?>
-	<?php if ( ! $groups['active'] && ! $groups['scheduled'] ) : ?>
+	<?php if ( ! empty( $feed['single'] ) ) : ?>
+		<a data-dm-event="0" href="<?php echo esc_url( $permalink ); ?>"><?php esc_html_e( 'All maintenance', 'maintenance-status-for-librenms' ); ?></a>
+		<?php if ( ! $feed['notices'] ) : ?>
+			<p><?php esc_html_e( 'This maintenance notice is no longer available.', 'maintenance-status-for-librenms' ); ?></p>
+		<?php endif; ?>
+	<?php elseif ( ! $groups['active'] && ! $groups['scheduled'] ) : ?>
 	<div class="dm-empty">
 		<svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 			<rect x="4" y="6" width="24" height="22" rx="4"/><path d="M10 3v6m12-6v6M4 13h24M11 20l3 3 7-7"/>
@@ -78,6 +85,12 @@ function print_notices( array|false $feed ): void {
 					<p class="dm-overdue"><?php esc_html_e( 'Overdue · The planned finish has passed. Completion has not been confirmed.', 'maintenance-status-for-librenms' ); ?></p>
 				<?php endif; ?>
 				<dl>
+					<?php if ( is_string( $notice['area'] ?? null ) && '' !== $notice['area'] ) : ?>
+						<dt><?php esc_html_e( 'Affected area', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo esc_html( $notice['area'] ); ?></dd>
+					<?php endif; ?>
+					<?php if ( 'completed' !== $group && valid_date( $notice['restoration_at'] ?? null ) ) : ?>
+						<dt><?php esc_html_e( 'Estimated restoration', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo wp_kses( timestamp( $notice['restoration_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></dd>
+					<?php endif; ?>
 					<?php if ( $impact ) : ?>
 						<dt><?php esc_html_e( 'Service impact', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo esc_html( $impact ); ?></dd>
 					<?php endif; ?>
@@ -103,6 +116,14 @@ function print_notices( array|false $feed ): void {
 						<?php endforeach; ?>
 					</details>
 				<?php endif; ?>
+				<div class="dm-tools" data-start="<?php echo esc_attr( $notice['starts_at'] ); ?>" data-stop="<?php echo esc_attr( $notice['ends_at'] ); ?>">
+					<?php if ( 'completed' !== $group ) : ?>
+						<strong data-dm-start="<?php esc_attr_e( 'Starts in', 'maintenance-status-for-librenms' ); ?>" data-dm-end="<?php esc_attr_e( 'Planned finish in', 'maintenance-status-for-librenms' ); ?>"></strong>
+					<?php endif; ?>
+					<a data-dm-event="<?php echo (int) $notice['id']; ?>" href="<?php echo esc_url( add_query_arg( 'maintenance_event', (int) $notice['id'], $permalink ) ); ?>"><?php esc_html_e( 'View event', 'maintenance-status-for-librenms' ); ?></a>
+					<button type="button" hidden data-dm-ics><?php esc_html_e( 'Add to calendar', 'maintenance-status-for-librenms' ); ?></button>
+					<button type="button" hidden data-dm-copy="<?php esc_attr_e( 'Copied', 'maintenance-status-for-librenms' ); ?>"><?php esc_html_e( 'Copy link', 'maintenance-status-for-librenms' ); ?></button>
+				</div>
 			</article>
 		<?php endforeach; ?>
 	</section>

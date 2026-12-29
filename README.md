@@ -2,6 +2,10 @@
 
 Display scheduled work, active maintenance, progress timelines and recent completions on a WordPress page. Requires WordPress 6.3+, PHP 8.1+ and the public version 1 JSON feed from [librenms-maint](https://github.com/daryl-peterson/librenms-maint) v0.0.4 or newer.
 
+## Version 1.2.0
+
+[Release notes](releases/v1.2.0.md) · Use **View event** to share a page such as `/maintenance-status/?maintenance_event=125`. Visitors can copy the link, watch a countdown and download the planned window to their calendar. JavaScript powers these controls. LibreNMS Maintenance v0.0.7 supplies optional area and restoration details. Event links work while the event is in the public feed. Exclude the page and query strings from page caching. Email and technician assignments are managed in LibreNMS.
+
 ## Version 1.1.0
 
 [Read the v1.1.0 release notes](releases/v1.1.0.md)

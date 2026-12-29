@@ -45,3 +45,6 @@
 .drp-maint [data-state=scheduled] {--dm-event:#2769b4}
 .drp-maint [data-state=checking] {--dm-event:#7853ba}
 .drp-maint [data-state=delayed] {--dm-event:#c43827}
+.drp-maint .dm-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;margin-top:1rem;font-size:.9em}
+.drp-maint .dm-tools button,.drp-maint .dm-tools a,.drp-maint [data-dm-event] {font:inherit;cursor:pointer;text-decoration:underline;color:var(--dm-link,var(--dm-accent));background:none;border:0;padding:0}
+.drp-maint .dm-tools [hidden],.drp-maint .dm-tools strong:empty {display:none}

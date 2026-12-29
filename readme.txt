@@ -5,7 +5,7 @@ Tags: maintenance, status page, librenms, network monitoring, shortcode
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ Add [librenms_maintenance] to a Shortcode block on your WordPress status page. C
 * Refresh open pages every 30 seconds or every 1, 2, 5, 10 or 15 minutes, or only on page load.
 
 This independent integration requires a public version 1 JSON feed from [LibreNMS Maintenance](https://github.com/daryl-peterson/librenms-maint) 0.0.4 or later. It is not affiliated with the LibreNMS project. WordPress displays published information only. Do not configure an internal endpoint or include secrets in public updates.
+
+Share a single published event with View event or Copy link. The page shows a live countdown, the affected area and estimated restoration when available. Add to calendar downloads an iCalendar file for the planned window. These interactive controls use JavaScript. The page remains read-only.
 
 == Installation ==
 
@@ -66,6 +68,11 @@ Deactivation keeps settings. Deleting the plugin removes its settings and tempor
 [GitHub Sponsors](https://github.com/sponsors/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
 
 == Changelog ==
+
+= 1.2.0 =
+* Added individual event views, copy links, countdowns and calendar downloads.
+* Display optional affected areas and restoration estimates from LibreNMS Maintenance 0.0.7.
+* Retained support for older version 1 feeds.
 
 = 1.1.0 =
 * Follow timestamped updates with color-coded status markers and expandable history.

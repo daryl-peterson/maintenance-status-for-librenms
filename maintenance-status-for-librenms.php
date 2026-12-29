@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Maintenance Status for LibreNMS
  * Description: Display public LibreNMS maintenance windows and progress updates with [librenms_maintenance].
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Daryl Peterson
  * Author URI: https://github.com/daryl-peterson
  * Requires PHP: 8.1
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/branding.php';
 require_once __DIR__ . '/notices.php';
 
-const VERSION   = '1.1.0';
+const VERSION   = '1.2.0';
 const OPTION    = 'drp_maint_feed';
 const INTERVAL  = 'drp_maint_interval';
 const CACHE     = 'drp_maint_public_v1';
@@ -138,7 +138,11 @@ function timestamp( string $iso, \DateTimeZone $zone ): string {
 	);
 }
 
-function render( array|false $feed ): string {
+function render( array|false $feed, int $event = 0 ): string {
+	if ( $event && $feed ) {
+		$feed['notices'] = array_filter( $feed['notices'], static fn ( $notice ) => $notice['id'] === $event );
+		$feed['single']  = true;
+	}
 	ob_start();
 	print_notices( $feed );
 	return ob_get_clean();
@@ -150,10 +154,17 @@ add_action(
 		$args = array(
 			'methods'             => 'GET',
 			'permission_callback' => '__return_true',
-			'callback'            => function () {
+			'args'                => array(
+				'maintenance_event' => array(
+					'type'    => 'integer',
+					'minimum' => 0,
+					'default' => 0,
+				),
+			),
+			'callback'            => function ( $request ) {
 				$feed = load_feed();
 				return new \WP_REST_Response(
-					array( 'html' => render( $feed ) ),
+					array( 'html' => render( $feed, (int) $request['maintenance_event'] ) ),
 					false === $feed ? 503 : 200,
 					array( 'Cache-Control' => 'no-store' )
 				);
@@ -178,14 +189,25 @@ add_action(
 	}
 );
 
+add_filter(
+	'query_vars',
+	static function ( $vars ) {
+		$vars[] = 'maintenance_event';
+		return $vars;
+	}
+);
+
 add_shortcode(
 	'librenms_maintenance',
 	function () {
 		enqueue_styles();
-		if ( interval() ) {
-			wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), VERSION, true );
+		wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), VERSION, true );
+		$event = absint( get_query_var( 'maintenance_event', 0 ) );
+		$url   = rest_url( 'maintenance-status-for-librenms/v1/notices' );
+		if ( $event ) {
+			$url = add_query_arg( 'maintenance_event', $event, $url );
 		}
-		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( rest_url( 'maintenance-status-for-librenms/v1/notices' ) ) . '">'
-		. render( load_feed() ) . '</div>';
+		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( $url ) . '">'
+		. render( load_feed(), $event ) . '</div>';
 	}
 );

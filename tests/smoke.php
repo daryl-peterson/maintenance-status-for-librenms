@@ -98,3 +98,14 @@ $html = render(parse_feed($encode($sample)));
 check(!str_contains($html, 'Overdue') && str_contains($html, 'No impact') && str_contains($html, 'All services restored'), 'Final message clears overdue warning');
 $notice['impact'] = '<script>bad</script>';
 check(!str_contains(render(parse_feed($encode($sample))), '<script>'), 'Unknown impact ignored');
+
+$notice['status'] = 'working';
+$notice['completed_at'] = null;
+$notice['area'] = 'West <district>';
+$notice['restoration_at'] = '2020-01-01T11:30:00+00:00';
+$sample['notices'][] = ['id' => 72, 'title' => 'Unrelated'] + $notice;
+$detail = render(parse_feed($encode($sample)), $notice['id']);
+check(str_contains($detail, 'West &lt;district&gt;') && !str_contains($detail, 'Unrelated'), 'Single public event and escaped area');
+check(str_contains($detail, 'Estimated restoration') && str_contains($detail, 'data-dm-start'), 'Restoration estimate and countdown');
+check(str_contains($detail, 'data-dm-ics') && str_contains($detail, 'Copy link'), 'Calendar and copy controls');
+check(str_contains(render(parse_feed($encode($sample)), 88), 'no longer available'), 'Missing or withdrawn event');
