@@ -68,7 +68,10 @@ Deactivation keeps settings. Deleting the plugin removes its settings and tempor
 == Changelog ==
 
 = 1.1.0 =
-* Added color-coded progress timelines, service impact, overdue warnings and final messages. Existing feeds remain supported.
+* Follow timestamped updates with color-coded status markers and expandable history.
+* See the service impact reported for each update and the final message when work is complete.
+* See an overdue warning when an open notice passes its published finish time.
+* Existing feeds and settings remain supported. Use LibreNMS Maintenance 0.0.5 or newer to publish impact and completion messages.
 
 = 1.0.0 =
 * First directory release with a published maintenance feed, optional branding, connection testing and configurable refresh.

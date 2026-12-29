@@ -4,6 +4,8 @@ Display scheduled work, active maintenance, progress timelines and recent comple
 
 ## Version 1.1.0
 
+[Read the v1.1.0 release notes](releases/v1.1.0.md)
+
 With LibreNMS Maintenance 0.0.5, visitors see service impact, a timestamped color-coded timeline and final customer messages. Open notices past the published finish show an overdue warning until the window changes or completion is confirmed. Older feeds remain supported. Import schedules and post quick updates in LibreNMS. WordPress remains read-only.
 
 ## Install and configure
