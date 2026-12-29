@@ -79,3 +79,22 @@ foreach ([0, 30, 60, 120, 300, 600, 900, 17] as $seconds) {
 check(!allowed('https://admin:password@example.org/feed'), 'Reject credentials');
 check(!allowed('https://example.org/feed?key=123'), 'Reject URL tokens');
 check(false === parse_feed('{"version":2,"timezone":"UTC","notices":[]}'), 'Reject unsupported feed versions');
+
+$sample['notices'] = [$sample['notices'][1]];
+$notice = &$sample['notices'][0];
+$notice['starts_at'] = '2020-01-01T10:00:00+00:00';
+$notice['ends_at'] = '2020-01-01T11:00:00+00:00';
+$notice['impact'] = 'intermittent';
+$notice['updates'][1]['impact'] = 'outage';
+$html = render(parse_feed($encode($sample)));
+check(str_contains($html, 'Overdue') && str_contains($html, 'Intermittent connectivity'), 'Late work and current impact');
+check(str_contains($html, 'Outage') && str_contains($html, 'data-state="scheduled"'), 'Historical impact and status marker');
+$notice['status'] = 'completed';
+$notice['completed_at'] = $at;
+$notice['updates'][0]['status'] = 'completed';
+$notice['updates'][0]['message'] = 'All services restored';
+$notice['impact'] = 'none';
+$html = render(parse_feed($encode($sample)));
+check(!str_contains($html, 'Overdue') && str_contains($html, 'No impact') && str_contains($html, 'All services restored'), 'Final message clears overdue warning');
+$notice['impact'] = '<script>bad</script>';
+check(!str_contains(render(parse_feed($encode($sample))), '<script>'), 'Unknown impact ignored');

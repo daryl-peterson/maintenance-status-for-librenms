@@ -38,3 +38,10 @@
 .drp-maint .dm-themed .dm-group h2 {color:var(--dm-text)}
 .drp-maint .dm-themed .dm-meta {color:var(--dm-secondary); opacity:1}
 .drp-maint .dm-surface > :first-child {margin-top:0}
+.drp-maint .dm-overdue {color:#922912;background:#ffede6;border-radius:8px;padding:.55rem .8rem;font-weight:600;margin:.75rem 0}
+.drp-maint .dm-progress {position:relative;margin-left:6px}
+.drp-maint .dm-progress::before {content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--dm-event,#b87405);box-shadow:0 0 0 3px var(--dm-card,#fff)}
+.drp-maint [data-state=completed] {--dm-event:#008360}
+.drp-maint [data-state=scheduled] {--dm-event:#2769b4}
+.drp-maint [data-state=checking] {--dm-event:#7853ba}
+.drp-maint [data-state=delayed] {--dm-event:#c43827}

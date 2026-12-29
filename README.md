@@ -2,6 +2,10 @@
 
 Display scheduled work, active maintenance, progress timelines and recent completions on a WordPress page. Requires WordPress 6.3+, PHP 8.1+ and the public version 1 JSON feed from [librenms-maint](https://github.com/daryl-peterson/librenms-maint) v0.0.4 or newer.
 
+## Version 1.1.0
+
+With LibreNMS Maintenance 0.0.5, visitors see service impact, a timestamped color-coded timeline and final customer messages. Open notices past the published finish show an overdue warning until the window changes or completion is confirmed. Older feeds remain supported. Import schedules and post quick updates in LibreNMS. WordPress remains read-only.
+
 ## Install and configure
 
 1. Upload `maintenance-status-for-librenms.zip` under **Plugins → Add New → Upload Plugin** and activate it. For a checkout of `maintenance-status-for-librenms`, link the checkout to `wp-content/plugins/maintenance-status-for-librenms`.

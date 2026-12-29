@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T18:17:41-06:00\n"
-"Project-Id-Version: Maintenance Status for LibreNMS 1.0.0\n"
+"POT-Creation-Date: 2026-12-28T21:00:08-06:00\n"
+"Project-Id-Version: Maintenance Status for LibreNMS 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/maintenance-status-for-librenms\n"
 "X-Domain: maintenance-status-for-librenms\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -111,7 +111,7 @@ msgid "Company name"
 msgstr ""
 
 #: admin.php:133
-#: notices.php:27
+#: notices.php:37
 msgid "Company logo"
 msgstr ""
 
@@ -140,7 +140,7 @@ msgid "Buy Me a Coffee"
 msgstr ""
 
 #: maintenance-status-for-librenms.php:36
-#: notices.php:44
+#: notices.php:54
 msgid "In progress"
 msgstr ""
 
@@ -157,53 +157,77 @@ msgid "Scheduled"
 msgstr ""
 
 #: maintenance-status-for-librenms.php:40
-#: notices.php:68
+#: notices.php:86
 msgid "Completed"
 msgstr ""
 
-#: maintenance-status-for-librenms.php:189
-#: notices.php:8
+#: maintenance-status-for-librenms.php:188
+#: notices.php:18
 msgid "Maintenance status is temporarily unavailable. Please check back shortly."
 msgstr ""
 
-#: notices.php:39
+#: notices.php:8
+msgid "No impact"
+msgstr ""
+
+#: notices.php:9
+msgid "Degraded service"
+msgstr ""
+
+#: notices.php:10
+msgid "Intermittent connectivity"
+msgstr ""
+
+#: notices.php:11
+msgid "Outage"
+msgstr ""
+
+#: notices.php:49
 msgid "No maintenance scheduled"
 msgstr ""
 
-#: notices.php:39
+#: notices.php:49
 msgid "There are no active or upcoming maintenance notices."
 msgstr ""
 
-#: notices.php:45
+#: notices.php:55
 msgid "Upcoming maintenance"
 msgstr ""
 
-#: notices.php:46
+#: notices.php:56
 msgid "Recently completed"
 msgstr ""
 
-#: notices.php:66
+#: notices.php:78
+msgid "Overdue · The planned finish has passed. Completion has not been confirmed."
+msgstr ""
+
+#: notices.php:82
+msgid "Service impact"
+msgstr ""
+
+#: notices.php:84
 msgid "Starts"
 msgstr ""
 
-#: notices.php:70
+#: notices.php:88
 msgid "Expected finish"
 msgstr ""
 
-#: notices.php:74
+#: notices.php:92
 msgid "Latest update"
 msgstr ""
 
-#: notices.php:79
+#: notices.php:97
 msgid "Earlier updates"
 msgstr ""
 
-#: notices.php:92
+#: notices.php:110
 msgid "All times in"
 msgstr ""
 
 #. translators: %d is the refresh interval in seconds.
-#: notices.php:99
+#: notices.php:117
 #, php-format
 msgid "Refreshes every %d seconds"
 msgstr ""

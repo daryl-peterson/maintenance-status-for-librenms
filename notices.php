@@ -3,6 +3,16 @@ namespace MaintenanceStatusForLibreNMS;
 
 defined( 'ABSPATH' ) || exit;
 
+function impact_label( mixed $impact ): string {
+	return match ( $impact ) {
+		'none'         => __( 'No impact', 'maintenance-status-for-librenms' ),
+		'degraded'     => __( 'Degraded service', 'maintenance-status-for-librenms' ),
+		'intermittent' => __( 'Intermittent connectivity', 'maintenance-status-for-librenms' ),
+		'outage'       => __( 'Outage', 'maintenance-status-for-librenms' ),
+		default        => '',
+	};
+}
+
 function print_notices( array|false $feed ): void {
 	if ( false === $feed ) {
 		echo '<p class="dm-error" role="status">' . esc_html__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '</p>';
@@ -55,6 +65,8 @@ function print_notices( array|false $feed ): void {
 		<?php
 		foreach ( $groups[ $group ] as $notice ) :
 			$latest   = $notice['updates'][0];
+			$impact   = impact_label( $notice['impact'] ?? null );
+			$overdue  = 'completed' !== $group && strtotime( $notice['ends_at'] ) < time();
 			$previous = array_slice( $notice['updates'], 1 );
 			?>
 			<article class="dm-card">
@@ -62,7 +74,13 @@ function print_notices( array|false $feed ): void {
 					<h3><?php echo esc_html( $notice['title'] ); ?></h3>
 					<span class="dm-badge dm-<?php echo esc_attr( $notice['status'] ); ?>"><?php echo esc_html( states()[ $notice['status'] ] ); ?></span>
 				</div>
+				<?php if ( $overdue ) : ?>
+					<p class="dm-overdue"><?php esc_html_e( 'Overdue · The planned finish has passed. Completion has not been confirmed.', 'maintenance-status-for-librenms' ); ?></p>
+				<?php endif; ?>
 				<dl>
+					<?php if ( $impact ) : ?>
+						<dt><?php esc_html_e( 'Service impact', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo esc_html( $impact ); ?></dd>
+					<?php endif; ?>
 					<dt><?php esc_html_e( 'Starts', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo wp_kses( timestamp( $notice['starts_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></dd>
 					<?php if ( 'completed' === $group ) : ?>
 						<dt><?php esc_html_e( 'Completed', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo wp_kses( timestamp( $notice['completed_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></dd>
@@ -70,16 +88,16 @@ function print_notices( array|false $feed ): void {
 						<dt><?php esc_html_e( 'Expected finish', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo wp_kses( timestamp( $notice['ends_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></dd>
 					<?php endif; ?>
 				</dl>
-				<div class="dm-progress">
-					<small><?php esc_html_e( 'Latest update', 'maintenance-status-for-librenms' ); ?> · <?php echo wp_kses( timestamp( $latest['created_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></small>
+				<div class="dm-progress" data-state="<?php echo esc_attr( $latest['status'] ); ?>">
+					<small><?php esc_html_e( 'Latest update', 'maintenance-status-for-librenms' ); ?> · <?php echo esc_html( states()[ $latest['status'] ] ); ?> · <?php echo wp_kses( timestamp( $latest['created_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></small>
 					<p><?php echo esc_html( $latest['message'] ); ?></p>
 				</div>
 				<?php if ( $previous ) : ?>
 					<details data-notice="<?php echo (int) $notice['id']; ?>">
 						<summary><?php esc_html_e( 'Earlier updates', 'maintenance-status-for-librenms' ); ?> (<?php echo (int) count( $previous ); ?>)</summary>
 						<?php foreach ( $previous as $update ) : ?>
-							<div class="dm-progress">
-								<small><?php echo esc_html( states()[ $update['status'] ] ); ?> · <?php echo wp_kses( timestamp( $update['created_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></small>
+							<div class="dm-progress" data-state="<?php echo esc_attr( $update['status'] ); ?>">
+								<small><?php echo esc_html( implode( ' · ', array_filter( array( states()[ $update['status'] ], impact_label( $update['impact'] ?? null ) ) ) ) ); ?> · <?php echo wp_kses( timestamp( $update['created_at'], $zone ), array( 'time' => array( 'datetime' => true ) ) ); ?></small>
 								<p><?php echo esc_html( $update['message'] ); ?></p>
 							</div>
 						<?php endforeach; ?>
