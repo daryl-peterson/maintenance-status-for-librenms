@@ -101,10 +101,16 @@ check(!str_contains(render(parse_feed($encode($sample))), '<script>'), 'Unknown 
 
 $notice['status'] = 'working';
 $notice['completed_at'] = null;
+check(!str_contains(render(parse_feed($encode($sample))), 'Affected service'), 'Legacy feed omits the optional service line');
+$notice['service'] = 'FTP <transfer>';
 $notice['area'] = 'West <district>';
 $notice['restoration_at'] = '2020-01-01T11:30:00+00:00';
 $sample['notices'][] = ['id' => 72, 'title' => 'Unrelated'] + $notice;
 $detail = render(parse_feed($encode($sample)), $notice['id']);
+foreach ([render(parse_feed($encode($sample))), $detail] as $view) {
+    check(str_contains($view, 'Test &lt;service&gt;') && str_contains($view, 'FTP &lt;transfer&gt;')
+        && !str_contains($view, 'FTP <transfer>'), 'Separate escaped maintenance title and service');
+}
 check(str_contains($detail, 'West &lt;district&gt;') && !str_contains($detail, 'Unrelated'), 'Single public event and escaped area');
 check(str_contains($detail, 'Estimated restoration') && str_contains($detail, 'data-dm-start'), 'Restoration estimate and countdown');
 check(str_contains($detail, 'data-dm-ics') && str_contains($detail, 'Copy link'), 'Calendar and copy controls');

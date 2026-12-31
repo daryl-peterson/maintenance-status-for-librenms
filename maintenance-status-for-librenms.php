@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Maintenance Status for LibreNMS
  * Description: Display public LibreNMS maintenance windows and progress updates with [librenms_maintenance].
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: Daryl Peterson
  * Author URI: https://github.com/daryl-peterson
  * Requires PHP: 8.1
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/branding.php';
 require_once __DIR__ . '/notices.php';
 
-const VERSION   = '1.2.0';
+const VERSION   = '1.3.0';
 const OPTION    = 'drp_maint_feed';
 const INTERVAL  = 'drp_maint_interval';
 const CACHE     = 'drp_maint_public_v1';

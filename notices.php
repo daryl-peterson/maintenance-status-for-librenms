@@ -85,6 +85,9 @@ function print_notices( array|false $feed ): void {
 					<p class="dm-overdue"><?php esc_html_e( 'Overdue · The planned finish has passed. Completion has not been confirmed.', 'maintenance-status-for-librenms' ); ?></p>
 				<?php endif; ?>
 				<dl>
+					<?php if ( is_string( $notice['service'] ?? null ) && '' !== $notice['service'] ) : ?>
+						<dt><?php esc_html_e( 'Affected service', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo esc_html( $notice['service'] ); ?></dd>
+					<?php endif; ?>
 					<?php if ( is_string( $notice['area'] ?? null ) && '' !== $notice['area'] ) : ?>
 						<dt><?php esc_html_e( 'Affected area', 'maintenance-status-for-librenms' ); ?></dt><dd><?php echo esc_html( $notice['area'] ); ?></dd>
 					<?php endif; ?>
