@@ -1,11 +1,11 @@
-=== Maintenance Status for LibreNMS ===
-Contributors: daryl-peterson
+=== Dpeterson Maintenance Status for LibreNMS ===
+Contributors: dpeterson1971
 Donate link: https://buymeacoffee.com/daryl.peterson
 Tags: maintenance, status page, librenms, network monitoring, shortcode
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,9 +29,9 @@ Share a single published event with View event or Copy link. The page shows a li
 
 == Installation ==
 
-1. Activate Maintenance Status for LibreNMS in Plugins.
+1. Activate Dpeterson Maintenance Status for LibreNMS in Plugins.
 2. In LibreNMS, open Maintenance > Branding and copy the JSON feed URL ending in /maintenance-status/json.
-3. Open Settings > Maintenance Status for LibreNMS. Paste the public HTTPS URL without credentials, query parameters or redirects.
+3. Open Settings > Dpeterson Maintenance Status for LibreNMS. Paste the public HTTPS URL without credentials, query parameters or redirects.
 4. Select Test Connection. Choose the refresh interval and branding options, then save changes.
 5. Add a Shortcode block with [librenms_maintenance] to a page and publish it. Remove any older snippet registering the same shortcode.
 
@@ -51,7 +51,7 @@ No. Publish updates and manage alert suppression in LibreNMS. No LibreNMS API to
 
 = Why does the page say status is unavailable? =
 
-Use Test Connection. Verify that the WordPress server can reach the HTTPS URL directly, the certificate is valid, and the response is version 1 JSON smaller than 2 MB. Exclude the status page and /wp-json/maintenance-status-for-librenms/v1/notices from full-page caching.
+Use Test Connection. Verify that the WordPress server can reach the HTTPS URL directly, the certificate is valid, and the response is version 1 JSON smaller than 2 MB. Exclude the status page and /wp-json/dpeterson-maintenance-status-for-librenms/v1/notices from full-page caching.
 
 = What happens when I uninstall? =
 
@@ -70,6 +70,12 @@ Deactivation keeps settings. Deleting the plugin removes its settings and tempor
 [GitHub Sponsors](https://github.com/sponsors/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
 
 == Changelog ==
+
+= 1.4.2 =
+* Fixed a fatal error in the saved appearance preview after saving a feed URL.
+
+= 1.4.1 =
+* Updated the plugin name, directory slug, translation domain and contributor credit.
 
 = 1.4.0 =
 * Browse a mobile-friendly public calendar with daily event counts and links to published progress updates.

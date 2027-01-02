@@ -62,19 +62,19 @@ function print_calendar( array $calendar, string $permalink ): void {
 	$period  = $calendar['period'];
 	$zone    = $date->getTimezone();
 	?>
-	<nav class="dm-views" aria-label="<?php esc_attr_e( 'Maintenance views', 'maintenance-status-for-librenms' ); ?>">
+	<nav class="dm-views" aria-label="<?php esc_attr_e( 'Maintenance views', 'dpeterson-maintenance-status-for-librenms' ); ?>">
 		<?php
-		calendar_link( $permalink, 'list', __( 'All maintenance', 'maintenance-status-for-librenms' ) );
+		calendar_link( $permalink, 'list', __( 'All maintenance', 'dpeterson-maintenance-status-for-librenms' ) );
 		if ( ! $monthly ) {
-			calendar_link( $permalink, $date->format( 'Y-m' ), __( 'Month view', 'maintenance-status-for-librenms' ) );
+			calendar_link( $permalink, $date->format( 'Y-m' ), __( 'Month view', 'dpeterson-maintenance-status-for-librenms' ) );
 		}
-		calendar_link( $permalink, $calendar['today']->format( 'Y-m-d' ), __( 'Today', 'maintenance-status-for-librenms' ) );
+		calendar_link( $permalink, $calendar['today']->format( 'Y-m-d' ), __( 'Today', 'dpeterson-maintenance-status-for-librenms' ) );
 		?>
 	</nav>
-	<nav class="dm-period" aria-label="<?php esc_attr_e( 'Calendar navigation', 'maintenance-status-for-librenms' ); ?>">
-		<?php calendar_link( $permalink, $date->modify( '-1 ' . $period )->format( $format ), '‹', $monthly ? __( 'Previous month', 'maintenance-status-for-librenms' ) : __( 'Previous day', 'maintenance-status-for-librenms' ) ); ?>
+	<nav class="dm-period" aria-label="<?php esc_attr_e( 'Calendar navigation', 'dpeterson-maintenance-status-for-librenms' ); ?>">
+		<?php calendar_link( $permalink, $date->modify( '-1 ' . $period )->format( $format ), '‹', $monthly ? __( 'Previous month', 'dpeterson-maintenance-status-for-librenms' ) : __( 'Previous day', 'dpeterson-maintenance-status-for-librenms' ) ); ?>
 		<h2><?php echo esc_html( wp_date( $monthly ? 'F Y' : 'D, M j, Y', $date->getTimestamp(), $zone ) ); ?></h2>
-		<?php calendar_link( $permalink, $date->modify( '+1 ' . $period )->format( $format ), '›', $monthly ? __( 'Next month', 'maintenance-status-for-librenms' ) : __( 'Next day', 'maintenance-status-for-librenms' ) ); ?>
+		<?php calendar_link( $permalink, $date->modify( '+1 ' . $period )->format( $format ), '›', $monthly ? __( 'Next month', 'dpeterson-maintenance-status-for-librenms' ) : __( 'Next day', 'dpeterson-maintenance-status-for-librenms' ) ); ?>
 	</nav>
 	<?php
 	if ( ! $monthly ) {
@@ -90,7 +90,7 @@ function print_calendar( array $calendar, string $permalink ): void {
 			$day = $date->setDate( (int) $date->format( 'Y' ), (int) $date->format( 'm' ), $number );
 			$key = $day->format( 'Y-m-d' );
 			/* translators: %d is the number of public notices scheduled for a day. */
-			$events = sprintf( _n( '%d event', '%d events', $count, 'maintenance-status-for-librenms' ), $count );
+			$events = sprintf( _n( '%d event', '%d events', $count, 'dpeterson-maintenance-status-for-librenms' ), $count );
 			?>
 			<a data-dm-calendar="<?php echo esc_attr( $key ); ?>" href="<?php echo esc_url( add_query_arg( 'maintenance_calendar', $key, $permalink ) ); ?>"
 				aria-label="<?php echo esc_attr( wp_date( 'l, F j, Y', $day->getTimestamp(), $zone ) . ' · ' . $events ); ?>"
@@ -101,6 +101,6 @@ function print_calendar( array $calendar, string $permalink ): void {
 			</a>
 		<?php endforeach; ?>
 	</div>
-	<p class="dm-calendar-help"><?php esc_html_e( 'Badges count planned events. Select a day for details.', 'maintenance-status-for-librenms' ); ?></p>
+	<p class="dm-calendar-help"><?php esc_html_e( 'Badges count planned events. Select a day for details.', 'dpeterson-maintenance-status-for-librenms' ); ?></p>
 	<?php
 }

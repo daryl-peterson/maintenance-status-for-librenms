@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: Maintenance Status for LibreNMS
+ * Plugin Name: Dpeterson Maintenance Status for LibreNMS
  * Description: Display public LibreNMS maintenance windows and progress updates with [librenms_maintenance].
- * Version: 1.4.0
+ * Version: 1.4.2
  * Author: Daryl Peterson
  * Author URI: https://github.com/daryl-peterson
  * Requires PHP: 8.1
  * Requires at least: 6.3
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: maintenance-status-for-librenms
+ * Text Domain: dpeterson-maintenance-status-for-librenms
  * Domain Path: /languages
  */
 
@@ -21,7 +21,7 @@ require_once __DIR__ . '/branding.php';
 require_once __DIR__ . '/calendar.php';
 require_once __DIR__ . '/notices.php';
 
-const VERSION   = '1.4.0';
+const VERSION   = '1.4.2';
 const OPTION    = 'drp_maint_feed';
 const INTERVAL  = 'drp_maint_interval';
 const CACHE     = 'drp_maint_public_v1';
@@ -34,17 +34,17 @@ function interval(): int {
 
 function states(): array {
 	return array(
-		'working'   => __( 'In progress', 'maintenance-status-for-librenms' ),
-		'delayed'   => __( 'Delayed', 'maintenance-status-for-librenms' ),
-		'checking'  => __( 'Verifying service', 'maintenance-status-for-librenms' ),
-		'scheduled' => __( 'Scheduled', 'maintenance-status-for-librenms' ),
-		'completed' => __( 'Completed', 'maintenance-status-for-librenms' ),
+		'working'   => __( 'In progress', 'dpeterson-maintenance-status-for-librenms' ),
+		'delayed'   => __( 'Delayed', 'dpeterson-maintenance-status-for-librenms' ),
+		'checking'  => __( 'Verifying service', 'dpeterson-maintenance-status-for-librenms' ),
+		'scheduled' => __( 'Scheduled', 'dpeterson-maintenance-status-for-librenms' ),
+		'completed' => __( 'Completed', 'dpeterson-maintenance-status-for-librenms' ),
 	);
 }
 
 function allowed( string $url ): bool {
 	$scheme = wp_parse_url( $url, PHP_URL_SCHEME );
-	return ( 'https' === $scheme || ( 'http' === $scheme && apply_filters( 'maintenance_status_for_librenms_allow_http', false, $url ) ) )
+	return ( 'https' === $scheme || ( 'http' === $scheme && apply_filters( 'dpeterson_maintenance_status_for_librenms_allow_http', false, $url ) ) )
 		&& null === wp_parse_url( $url, PHP_URL_USER ) && null === wp_parse_url( $url, PHP_URL_PASS )
 		&& null === wp_parse_url( $url, PHP_URL_QUERY ) && null === wp_parse_url( $url, PHP_URL_FRAGMENT )
 		&& wp_http_validate_url( $url );
@@ -176,14 +176,14 @@ add_action(
 				);
 			},
 		);
-		register_rest_route( 'maintenance-status-for-librenms/v1', '/notices', $args );
+		register_rest_route( 'dpeterson-maintenance-status-for-librenms/v1', '/notices', $args );
 		// Keep refresh working on pages cached before the repository rename.
 		register_rest_route( 'wp-librenms-maint/v1', '/notices', $args );
 	}
 );
 
 function enqueue_styles(): void {
-	wp_enqueue_style( 'maintenance-status-for-librenms', plugins_url( 'maintenance.css', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.css' ) );
+	wp_enqueue_style( 'dpeterson-maintenance-status-for-librenms', plugins_url( 'maintenance.css', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.css' ) );
 }
 
 add_action(
@@ -208,18 +208,18 @@ add_shortcode(
 	'librenms_maintenance',
 	function ( $attributes ) {
 		enqueue_styles();
-		wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.js' ), true );
+		wp_enqueue_script( 'dpeterson-maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.js' ), true );
 		$default = 'calendar' === ( $attributes['view'] ?? '' ) ? 'month' : '';
 		$view    = get_query_var( 'maintenance_calendar', $default );
 		$view    = valid_calendar_view( $view ) ? $view : $default;
 		$event   = absint( get_query_var( 'maintenance_event', 0 ) );
-		$url     = rest_url( 'maintenance-status-for-librenms/v1/notices' );
+		$url     = rest_url( 'dpeterson-maintenance-status-for-librenms/v1/notices' );
 		if ( $event ) {
 			$url = add_query_arg( 'maintenance_event', $event, $url );
 		} elseif ( $view ) {
 			$url = add_query_arg( 'maintenance_calendar', $view, $url );
 		}
-		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( $url ) . '">'
+		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'dpeterson-maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( $url ) . '">'
 		. render( load_feed(), $event, $view ) . '</div>';
 	}
 );

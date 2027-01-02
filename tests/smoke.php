@@ -150,11 +150,26 @@ add_filter('pre_option_' . OPTION, $source);
 add_filter('pre_transient_' . CACHE, $fixture);
 $block = do_shortcode('[librenms_maintenance view="calendar"]');
 check(str_contains($block, 'dm-month') && str_contains($block, 'maintenance_calendar=month'), 'Calendar-first shortcode and refresh URL');
-$refresh = new \WP_REST_Request('GET', '/maintenance-status-for-librenms/v1/notices');
+$refresh = new \WP_REST_Request('GET', '/dpeterson-maintenance-status-for-librenms/v1/notices');
 $refresh->set_param('maintenance_calendar', '2027-02-01');
 $response = rest_do_request($refresh);
 check($response->get_status() === 200 && str_contains($response->get_data()['html'], 'Overnight fiber') && !str_contains($response->get_data()['html'], 'January only'), 'REST refresh preserves the selected day');
 $refresh->set_param('maintenance_calendar', '2027-02-30');
 check(rest_do_request($refresh)->get_status() === 400, 'REST rejects invalid day');
 remove_filter('pre_transient_' . CACHE, $fixture);
+remove_filter('pre_option_' . OPTION, $source);
+
+require_once ABSPATH . 'wp-admin/includes/admin.php';
+require_once dirname((new \ReflectionFunction(__NAMESPACE__ . '\\render'))->getFileName()) . '/admin.php';
+wp_set_current_user(get_users(['role' => 'administrator', 'number' => 1, 'fields' => 'ID'])[0]);
+add_filter('pre_option_' . OPTION, $source);
+foreach (['Overnight fiber' => $parsed, 'temporarily unavailable' => false] as $expected => $data) {
+    $preview = static fn () => ['url' => $source(), 'feed' => $data];
+    add_filter('pre_transient_' . CACHE, $preview);
+    ob_start();
+    settings_page();
+    $page = ob_get_clean();
+    remove_filter('pre_transient_' . CACHE, $preview);
+    check(str_contains($page, $expected) && str_contains($page, '[librenms_maintenance]'), "Saved preview: $expected");
+}
 remove_filter('pre_option_' . OPTION, $source);

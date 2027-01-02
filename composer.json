@@ -1,5 +1,5 @@
 {
-    "name": "daryl-peterson/maintenance-status-for-librenms",
+    "name": "daryl-peterson/dpeterson-maintenance-status-for-librenms",
     "description": "Display published LibreNMS maintenance notices and progress updates on WordPress.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
@@ -32,7 +32,7 @@
         "lint": [
             "@php -l branding.php",
             "@php -l calendar.php",
-            "@php -l maintenance-status-for-librenms.php",
+            "@php -l dpeterson-maintenance-status-for-librenms.php",
             "@php -l notices.php",
             "@php -l admin.php",
             "@php -l uninstall.php",
@@ -44,6 +44,6 @@
         ]
     },
     "extra": {
-        "installer-name": "maintenance-status-for-librenms"
+        "installer-name": "dpeterson-maintenance-status-for-librenms"
     }
 }
