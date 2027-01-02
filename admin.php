@@ -144,7 +144,7 @@ function settings_page(): void {
 				<?php if ( ! $url ) : ?>
 					<p><?php esc_html_e( 'Save a feed URL to see the preview.', 'maintenance-status-for-librenms' ); ?></p>
 				<?php else : ?>
-					<div class="drp-maint"><?php print_notices( $feed ); ?></div>
+					<div class="drp-maint"><?php print_notices( $feed, '' ); ?></div>
 				<?php endif; ?>
 				<p><?php esc_html_e( 'Add this shortcode to a page or post.', 'maintenance-status-for-librenms' ); ?></p>
 				<code>[librenms_maintenance]</code>
