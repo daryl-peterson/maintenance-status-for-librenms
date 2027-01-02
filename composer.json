@@ -31,6 +31,7 @@
     "scripts": {
         "lint": [
             "@php -l branding.php",
+            "@php -l calendar.php",
             "@php -l maintenance-status-for-librenms.php",
             "@php -l notices.php",
             "@php -l admin.php",

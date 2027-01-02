@@ -48,3 +48,18 @@
 .drp-maint .dm-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em;margin-top:1rem;font-size:.9em}
 .drp-maint .dm-tools button,.drp-maint .dm-tools a,.drp-maint [data-dm-event] {font:inherit;cursor:pointer;text-decoration:underline;color:var(--dm-link,var(--dm-accent));background:none;border:0;padding:0}
 .drp-maint .dm-tools [hidden],.drp-maint .dm-tools strong:empty {display:none}
+
+.drp-maint .dm-views,.drp-maint .dm-period {display:flex;align-items:center;gap:.25rem 1rem;margin:.6rem 0}
+.drp-maint .dm-views {flex-wrap:wrap}
+.drp-maint [data-dm-calendar] {color:var(--dm-link,var(--dm-accent));font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+.drp-maint .dm-period {justify-content:space-between;gap:6px}
+.drp-maint .dm-period h2 {margin:0;font:inherit;font-size:clamp(1rem,4vw,1.4rem);font-weight:650;text-align:center;color:inherit}
+.drp-maint .dm-period a,.drp-maint .dm-month a {background:var(--dm-card,#fff);border:1px solid var(--dm-border,#d4dfe4);border-radius:9px;text-decoration:none}
+.drp-maint .dm-period a {min-width:44px;font-size:26px;line-height:1}
+.drp-maint .dm-month {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1vw,8px);text-align:center}
+.drp-maint .dm-month strong {font-size:.78em;color:var(--dm-secondary)}
+.drp-maint .dm-month a {flex-direction:column;justify-content:flex-start;gap:3px;min-height:clamp(62px,12vw,92px);padding:5px 0;font-size:16px;line-height:1.5}
+.drp-maint .dm-month a[aria-current],.drp-maint .dm-month a:hover,.drp-maint .dm-period a:hover {box-shadow:inset 0 0 0 2px var(--dm-accent)}
+.drp-maint .dm-month b {background:var(--dm-accent);color:var(--dm-card,#fff);font-size:13px;line-height:21px;border-radius:12px;min-width:22px;padding:0 3px;box-sizing:border-box}
+.drp-maint .dm-calendar-help {font-size:.9em;color:var(--dm-secondary);margin:.8rem 0}
+@media(max-width:480px){.drp-maint .dm-themed:has(.dm-month){padding:.6rem}.drp-maint .dm-views{font-size:.9em}}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Maintenance Status for LibreNMS
  * Description: Display public LibreNMS maintenance windows and progress updates with [librenms_maintenance].
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: Daryl Peterson
  * Author URI: https://github.com/daryl-peterson
  * Requires PHP: 8.1
@@ -18,9 +18,10 @@ namespace MaintenanceStatusForLibreNMS;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/branding.php';
+require_once __DIR__ . '/calendar.php';
 require_once __DIR__ . '/notices.php';
 
-const VERSION   = '1.3.0';
+const VERSION   = '1.4.0';
 const OPTION    = 'drp_maint_feed';
 const INTERVAL  = 'drp_maint_interval';
 const CACHE     = 'drp_maint_public_v1';
@@ -138,13 +139,13 @@ function timestamp( string $iso, \DateTimeZone $zone ): string {
 	);
 }
 
-function render( array|false $feed, int $event = 0 ): string {
+function render( array|false $feed, int $event = 0, string $view = '' ): string {
 	if ( $event && $feed ) {
 		$feed['notices'] = array_filter( $feed['notices'], static fn ( $notice ) => $notice['id'] === $event );
 		$feed['single']  = true;
 	}
 	ob_start();
-	print_notices( $feed );
+	print_notices( $feed, $event ? '' : $view );
 	return ob_get_clean();
 }
 
@@ -155,7 +156,12 @@ add_action(
 			'methods'             => 'GET',
 			'permission_callback' => '__return_true',
 			'args'                => array(
-				'maintenance_event' => array(
+				'maintenance_calendar' => array(
+					'type'              => 'string',
+					'default'           => '',
+					'validate_callback' => __NAMESPACE__ . '\\valid_calendar_view',
+				),
+				'maintenance_event'    => array(
 					'type'    => 'integer',
 					'minimum' => 0,
 					'default' => 0,
@@ -164,7 +170,7 @@ add_action(
 			'callback'            => function ( $request ) {
 				$feed = load_feed();
 				return new \WP_REST_Response(
-					array( 'html' => render( $feed, (int) $request['maintenance_event'] ) ),
+					array( 'html' => render( $feed, (int) $request['maintenance_event'], $request['maintenance_calendar'] ) ),
 					false === $feed ? 503 : 200,
 					array( 'Cache-Control' => 'no-store' )
 				);
@@ -177,7 +183,7 @@ add_action(
 );
 
 function enqueue_styles(): void {
-	wp_enqueue_style( 'maintenance-status-for-librenms', plugins_url( 'maintenance.css', __FILE__ ), array(), VERSION );
+	wp_enqueue_style( 'maintenance-status-for-librenms', plugins_url( 'maintenance.css', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.css' ) );
 }
 
 add_action(
@@ -193,21 +199,27 @@ add_filter(
 	'query_vars',
 	static function ( $vars ) {
 		$vars[] = 'maintenance_event';
+		$vars[] = 'maintenance_calendar';
 		return $vars;
 	}
 );
 
 add_shortcode(
 	'librenms_maintenance',
-	function () {
+	function ( $attributes ) {
 		enqueue_styles();
-		wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), VERSION, true );
-		$event = absint( get_query_var( 'maintenance_event', 0 ) );
-		$url   = rest_url( 'maintenance-status-for-librenms/v1/notices' );
+		wp_enqueue_script( 'maintenance-status-for-librenms', plugins_url( 'maintenance.js', __FILE__ ), array(), (string) filemtime( __DIR__ . '/maintenance.js' ), true );
+		$default = 'calendar' === ( $attributes['view'] ?? '' ) ? 'month' : '';
+		$view    = get_query_var( 'maintenance_calendar', $default );
+		$view    = valid_calendar_view( $view ) ? $view : $default;
+		$event   = absint( get_query_var( 'maintenance_event', 0 ) );
+		$url     = rest_url( 'maintenance-status-for-librenms/v1/notices' );
 		if ( $event ) {
 			$url = add_query_arg( 'maintenance_event', $event, $url );
+		} elseif ( $view ) {
+			$url = add_query_arg( 'maintenance_calendar', $view, $url );
 		}
 		return '<div class="drp-maint" data-interval="' . interval() . '" data-error="' . esc_attr__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '" data-feed="' . esc_url( $url ) . '">'
-		. render( load_feed(), $event ) . '</div>';
+		. render( load_feed(), $event, $view ) . '</div>';
 	}
 );

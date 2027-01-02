@@ -115,3 +115,46 @@ check(str_contains($detail, 'West &lt;district&gt;') && !str_contains($detail, '
 check(str_contains($detail, 'Estimated restoration') && str_contains($detail, 'data-dm-start'), 'Restoration estimate and countdown');
 check(str_contains($detail, 'data-dm-ics') && str_contains($detail, 'Copy link'), 'Calendar and copy controls');
 check(str_contains(render(parse_feed($encode($sample)), 88), 'no longer available'), 'Missing or withdrawn event');
+
+// The calendar uses only the public feed and its time zone, never the server's default zone.
+$calendar = ['version' => 1, 'timezone' => 'America/Chicago', 'notices' => []];
+$calendar['notices'][] = [
+    'id' => 101, 'title' => 'Overnight fiber', 'starts_at' => '2027-02-01T04:00:00+00:00',
+    'ends_at' => '2027-02-02T06:00:00+00:00', 'private_note' => 'INTERNAL',
+] + $notice;
+$calendar['notices'][] = [
+    'id' => 102, 'title' => 'January only', 'starts_at' => '2027-01-31T18:00:00-06:00',
+    'ends_at' => '2027-02-01T00:00:00-06:00',
+] + $notice;
+$calendar['notices'][] = [
+    'id' => 103, 'title' => 'Spring change', 'starts_at' => '2027-03-14T01:30:00-06:00',
+    'ends_at' => '2027-03-15T00:15:00-05:00',
+] + $notice;
+$parsed = parse_feed($encode($calendar));
+$month = render($parsed, 0, '2027-01');
+check(str_contains($month, 'January 31, 2027 · 2 events') && substr_count($month, 'aria-label="Sunday,') === 5, 'Calendar counts notices once and uses the feed time zone');
+check(!str_contains($month, 'Overnight fiber') && !str_contains($month, '<article') && !str_contains($month, 'First note'), 'Month shows counts without details');
+check(str_contains($month, 'maintenance_calendar=2027-01-31') && str_contains($month, 'maintenance_calendar=2026-12'), 'Day and previous year links');
+$feb = render($parsed, 0, '2027-02');
+check(str_contains($feb, 'February 1, 2027 · 1 event') && str_contains($feb, 'February 2, 2027 · 0 events'), 'Exclusive midnight boundary across months');
+check(str_contains(render($parsed, 0, '2027-03'), 'March 15, 2027 · 1 event'), 'Daylight saving change uses local days');
+$day = render($parsed, 0, '2027-02-01');
+check(str_contains($day, 'Overnight fiber') && str_contains($day, 'First note') && !str_contains($day, 'January only') && !str_contains($day, 'INTERNAL'), 'Day shows only matching public details and progress');
+check(str_contains(render($parsed, 0, '2027-02-02'), 'No events scheduled.'), 'Empty calendar day');
+check(!valid_calendar_view('2027-02-29') && valid_calendar_view('2028-02-29') && !valid_calendar_view(['bad']), 'Validate calendar queries');
+check(str_contains(render(false, 0, 'month'), 'temporarily unavailable'), 'Unavailable calendar is not an empty schedule');
+
+$fixture = static fn () => ['url' => 'https://example.org/maintenance-status/json', 'feed' => $parsed];
+$source = static fn () => 'https://example.org/maintenance-status/json';
+add_filter('pre_option_' . OPTION, $source);
+add_filter('pre_transient_' . CACHE, $fixture);
+$block = do_shortcode('[librenms_maintenance view="calendar"]');
+check(str_contains($block, 'dm-month') && str_contains($block, 'maintenance_calendar=month'), 'Calendar-first shortcode and refresh URL');
+$refresh = new \WP_REST_Request('GET', '/maintenance-status-for-librenms/v1/notices');
+$refresh->set_param('maintenance_calendar', '2027-02-01');
+$response = rest_do_request($refresh);
+check($response->get_status() === 200 && str_contains($response->get_data()['html'], 'Overnight fiber') && !str_contains($response->get_data()['html'], 'January only'), 'REST refresh preserves the selected day');
+$refresh->set_param('maintenance_calendar', '2027-02-30');
+check(rest_do_request($refresh)->get_status() === 400, 'REST rejects invalid day');
+remove_filter('pre_transient_' . CACHE, $fixture);
+remove_filter('pre_option_' . OPTION, $source);

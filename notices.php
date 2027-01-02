@@ -13,15 +13,16 @@ function impact_label( mixed $impact ): string {
 	};
 }
 
-function print_notices( array|false $feed ): void {
+function print_notices( array|false $feed, string $view ): void {
 	if ( false === $feed ) {
 		echo '<p class="dm-error" role="status">' . esc_html__( 'Maintenance status is temporarily unavailable. Please check back shortly.', 'maintenance-status-for-librenms' ) . '</p>';
 		return;
 	}
 	[$company, $logo, $style] = display_brand( $feed );
 	$permalink                = get_permalink();
-	$permalink                = $permalink ? $permalink : './';
+	$permalink                = $permalink ?: '?';
 	$zone                     = new \DateTimeZone( $feed['timezone'] );
+	$calendar                 = calendar_view( $feed['notices'], $view, $zone );
 	$groups                   = array(
 		'active'    => array(),
 		'scheduled' => array(),
@@ -43,12 +44,26 @@ function print_notices( array|false $feed ): void {
 		<?php endif; ?>
 	</div>
 <?php endif; ?>
+	<?php if ( $calendar ) : ?>
+		<?php print_calendar( $calendar, $permalink ); ?>
+		<?php if ( ! $calendar['monthly'] && ! $feed['notices'] ) : ?>
+			<p class="dm-empty"><?php esc_html_e( 'No events scheduled.', 'maintenance-status-for-librenms' ); ?></p>
+		<?php endif; ?>
+	<?php else : ?>
+		<div class="dm-views">
+			<?php
+			if ( ! empty( $feed['single'] ) ) {
+				calendar_link( $permalink, 'list', __( 'All maintenance', 'maintenance-status-for-librenms' ) );
+			}
+			calendar_link( $permalink, 'month', __( 'Maintenance calendar', 'maintenance-status-for-librenms' ) );
+			?>
+		</div>
+	<?php endif; ?>
 	<?php if ( ! empty( $feed['single'] ) ) : ?>
-		<a data-dm-event="0" href="<?php echo esc_url( $permalink ); ?>"><?php esc_html_e( 'All maintenance', 'maintenance-status-for-librenms' ); ?></a>
 		<?php if ( ! $feed['notices'] ) : ?>
 			<p><?php esc_html_e( 'This maintenance notice is no longer available.', 'maintenance-status-for-librenms' ); ?></p>
 		<?php endif; ?>
-	<?php elseif ( ! $groups['active'] && ! $groups['scheduled'] ) : ?>
+	<?php elseif ( ! $calendar && ! $groups['active'] && ! $groups['scheduled'] ) : ?>
 	<div class="dm-empty">
 		<svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 			<rect x="4" y="6" width="24" height="22" rx="4"/><path d="M10 3v6m12-6v6M4 13h24M11 20l3 3 7-7"/>

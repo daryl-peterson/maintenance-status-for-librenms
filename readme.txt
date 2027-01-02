@@ -5,7 +5,7 @@ Tags: maintenance, status page, librenms, network monitoring, shortcode
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ Add [librenms_maintenance] to a Shortcode block on your WordPress status page. C
 * Refresh open pages every 30 seconds or every 1, 2, 5, 10 or 15 minutes, or only on page load.
 
 This independent integration requires a public version 1 JSON feed from [LibreNMS Maintenance](https://github.com/daryl-peterson/librenms-maint) 0.0.4 or later. It is not affiliated with the LibreNMS project. WordPress displays published information only. Do not configure an internal endpoint or include secrets in public updates.
+
+Choose Maintenance calendar for a mobile month grid with daily event counts. Select a day to see public progress updates. Use [librenms_maintenance view="calendar"] to open on the calendar first. Both views use the same public JSON feed, branding, time zone and refresh settings.
 
 Share a single published event with View event or Copy link. The page shows a live countdown, the affected area and estimated restoration when available. Add to calendar downloads an iCalendar file for the planned window. These interactive controls use JavaScript. The page remains read-only.
 
@@ -68,6 +70,12 @@ Deactivation keeps settings. Deleting the plugin removes its settings and tempor
 [GitHub Sponsors](https://github.com/sponsors/daryl-peterson) · [Buy Me a Coffee](https://buymeacoffee.com/daryl.peterson)
 
 == Changelog ==
+
+= 1.4.0 =
+* Browse a mobile-friendly public calendar with daily event counts and links to published progress updates.
+* Open the calendar first with [librenms_maintenance view="calendar"] or use the calendar link on the existing status page.
+* Preserve the selected month or day during automatic refresh. Use the feed time zone for overnight maintenance and daylight saving changes.
+* Keep existing version 1 feeds, branding and settings. No database migration is required.
 
 = 1.3.0 =
 * Show the affected service separately from the maintenance title and area in lists and individual events.

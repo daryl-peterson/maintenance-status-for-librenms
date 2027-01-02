@@ -2,6 +2,10 @@
 
 Display scheduled work, active maintenance, progress timelines and recent completions on a WordPress page. Requires WordPress 6.3+, PHP 8.1+ and the public version 1 JSON feed from [librenms-maint](https://github.com/daryl-peterson/librenms-maint) v0.0.4 or newer.
 
+## Version 1.4.0
+
+[Release notes](releases/v1.4.0.md) · Browse a [public calendar](#public-calendar) with daily event counts and progress updates. Existing shortcodes open the list with a calendar link. Use `[librenms_maintenance view="calendar"]` to open the calendar first. Your existing version 1 feed and settings continue to work.
+
 ## Version 1.3.0
 
 [Release notes](releases/v1.3.0.md) · Lists and event pages show the published maintenance title, affected service and area. Set these on the notice in LibreNMS Maintenance v0.0.11, then publish a customer update. Existing feeds and shortcodes still work.
@@ -24,6 +28,15 @@ With LibreNMS Maintenance 0.0.5, visitors see service impact, a timestamped colo
 4. Add `[librenms_maintenance]` to a Shortcode block. Publish the page and check it while signed out.
 
 Upgrading from the original GitHub version? Deactivate the old plugin before switching directories. Activate the new copy. The shortcode, feed URL and branding options are retained. Avoid running both copies together.
+
+## Public calendar
+
+The existing `[librenms_maintenance]` shortcode opens the notice list. Choose **Maintenance calendar** to see counts by day. To open the calendar first, use `[librenms_maintenance view="calendar"]` in a Shortcode block. No separate feed, API key or WordPress page is needed.
+
+- Select a date to see matching notices and their public progress timelines, or **No events scheduled**. Select **Month view**, **Today** or **All maintenance** to navigate.
+- Share a month with `/maintenance-status/?maintenance_calendar=2027-01` or a day with `/maintenance-status/?maintenance_calendar=2027-01-15`. Replace the page path with your own permalink.
+- The month grid counts each notice once per day covered by the published window, using the feed time zone. A midnight finish excludes the following day. WordPress displays only what is available in the public version 1 feed, including recent completions.
+- Branding and automatic refresh follow the existing plugin settings. Exclude the page and its query parameters from full-page caches.
 
 ## Refresh and privacy
 

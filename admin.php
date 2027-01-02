@@ -148,6 +148,8 @@ function settings_page(): void {
 				<?php endif; ?>
 				<p><?php esc_html_e( 'Add this shortcode to a page or post.', 'maintenance-status-for-librenms' ); ?></p>
 				<code>[librenms_maintenance]</code>
+				<p><?php esc_html_e( 'To open on the public calendar instead, use this shortcode.', 'maintenance-status-for-librenms' ); ?></p>
+				<code>[librenms_maintenance view="calendar"]</code>
 			</section>
 			<aside class="dm-panel dm-support">
 				<img src="<?php echo esc_url( plugins_url( 'author.svg', __FILE__ ) ); ?>" width="56" height="56" alt="">
