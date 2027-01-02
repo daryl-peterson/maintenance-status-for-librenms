@@ -1,0 +1,334 @@
+# Copyright (C) 2027 Daryl Peterson
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Dpeterson Maintenance Status for LibreNMS 1.4.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dpeterson-maintenance-status-for-librenms\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-01T19:03:03-06:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dpeterson-maintenance-status-for-librenms\n"
+
+#. Plugin Name of the plugin
+#: dpeterson-maintenance-status-for-librenms.php
+#: admin.php:61
+#: admin.php:102
+msgid "Dpeterson Maintenance Status for LibreNMS"
+msgstr ""
+
+#. Description of the plugin
+#: dpeterson-maintenance-status-for-librenms.php
+msgid "Display public LibreNMS maintenance windows and progress updates with [librenms_maintenance]."
+msgstr ""
+
+#. Author of the plugin
+#: dpeterson-maintenance-status-for-librenms.php
+msgid "Daryl Peterson"
+msgstr ""
+
+#. Author URI of the plugin
+#: dpeterson-maintenance-status-for-librenms.php
+msgid "https://github.com/daryl-peterson"
+msgstr ""
+
+#: admin.php:13
+msgid "Enter a valid public HTTPS URL without credentials or query parameters."
+msgstr ""
+
+#: admin.php:53
+msgid "Settings"
+msgstr ""
+
+#: admin.php:83
+msgid "Check the URL. Enter a public HTTPS feed without credentials or query parameters."
+msgstr ""
+
+#: admin.php:87
+msgid "No valid version 1 feed was returned. Check the URL, certificate and server access."
+msgstr ""
+
+#. translators: 1: number of notices, 2: time zone.
+#: admin.php:90
+#, php-format
+msgid "Connected · %1$d public notices · %2$s"
+msgstr ""
+
+#: admin.php:106
+msgid "Feed connection"
+msgstr ""
+
+#: admin.php:107
+msgid "Public JSON feed URL"
+msgstr ""
+
+#: admin.php:109
+msgid "Copy the HTTPS URL from Maintenance → Branding in LibreNMS. Testing contacts that server once. Saving enables periodic requests. Leave blank to disconnect."
+msgstr ""
+
+#: admin.php:110
+msgid "Checking connection…"
+msgstr ""
+
+#: admin.php:110
+msgid "Connection test failed. Reload the page and try again."
+msgstr ""
+
+#: admin.php:110
+msgid "Test Connection"
+msgstr ""
+
+#: admin.php:112
+msgid "Refresh interval"
+msgstr ""
+
+#: admin.php:118
+msgid "On page load only"
+msgstr ""
+
+#: admin.php:120
+msgid "30 seconds"
+msgstr ""
+
+#. translators: %d: interval in minutes.
+#: admin.php:123
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin.php:129
+msgid "Branding from LibreNMS"
+msgstr ""
+
+#: admin.php:132
+msgid "Company name"
+msgstr ""
+
+#: admin.php:133
+#: notices.php:40
+msgid "Company logo"
+msgstr ""
+
+#: admin.php:134
+msgid "LibreNMS colors"
+msgstr ""
+
+#: admin.php:143
+msgid "Saved appearance"
+msgstr ""
+
+#: admin.php:145
+msgid "Save a feed URL to see the preview."
+msgstr ""
+
+#: admin.php:149
+msgid "Add this shortcode to a page or post."
+msgstr ""
+
+#: admin.php:151
+msgid "To open on the public calendar instead, use this shortcode."
+msgstr ""
+
+#: admin.php:157
+msgid "Source on GitHub"
+msgstr ""
+
+#: admin.php:159
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: calendar.php:65
+msgid "Maintenance views"
+msgstr ""
+
+#: calendar.php:67
+#: notices.php:56
+msgid "All maintenance"
+msgstr ""
+
+#: calendar.php:69
+msgid "Month view"
+msgstr ""
+
+#: calendar.php:71
+msgid "Today"
+msgstr ""
+
+#: calendar.php:74
+msgid "Calendar navigation"
+msgstr ""
+
+#: calendar.php:75
+msgid "Previous month"
+msgstr ""
+
+#: calendar.php:75
+msgid "Previous day"
+msgstr ""
+
+#: calendar.php:77
+msgid "Next month"
+msgstr ""
+
+#: calendar.php:77
+msgid "Next day"
+msgstr ""
+
+#. translators: %d is the number of public notices scheduled for a day.
+#: calendar.php:93
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: calendar.php:104
+msgid "Badges count planned events. Select a day for details."
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:37
+#: notices.php:76
+msgid "In progress"
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:38
+msgid "Delayed"
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:39
+msgid "Verifying service"
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:40
+msgid "Scheduled"
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:41
+#: notices.php:117
+msgid "Completed"
+msgstr ""
+
+#: dpeterson-maintenance-status-for-librenms.php:222
+#: notices.php:18
+msgid "Maintenance status is temporarily unavailable. Please check back shortly."
+msgstr ""
+
+#: notices.php:8
+msgid "No impact"
+msgstr ""
+
+#: notices.php:9
+msgid "Degraded service"
+msgstr ""
+
+#: notices.php:10
+msgid "Intermittent connectivity"
+msgstr ""
+
+#: notices.php:11
+msgid "Outage"
+msgstr ""
+
+#: notices.php:50
+msgid "No events scheduled."
+msgstr ""
+
+#: notices.php:58
+msgid "Maintenance calendar"
+msgstr ""
+
+#: notices.php:64
+msgid "This maintenance notice is no longer available."
+msgstr ""
+
+#: notices.php:71
+msgid "No maintenance scheduled"
+msgstr ""
+
+#: notices.php:71
+msgid "There are no active or upcoming maintenance notices."
+msgstr ""
+
+#: notices.php:77
+msgid "Upcoming maintenance"
+msgstr ""
+
+#: notices.php:78
+msgid "Recently completed"
+msgstr ""
+
+#: notices.php:100
+msgid "Overdue · The planned finish has passed. Completion has not been confirmed."
+msgstr ""
+
+#: notices.php:104
+msgid "Affected service"
+msgstr ""
+
+#: notices.php:107
+msgid "Affected area"
+msgstr ""
+
+#: notices.php:110
+msgid "Estimated restoration"
+msgstr ""
+
+#: notices.php:113
+msgid "Service impact"
+msgstr ""
+
+#: notices.php:115
+msgid "Starts"
+msgstr ""
+
+#: notices.php:119
+msgid "Expected finish"
+msgstr ""
+
+#: notices.php:123
+msgid "Latest update"
+msgstr ""
+
+#: notices.php:128
+msgid "Earlier updates"
+msgstr ""
+
+#: notices.php:139
+msgid "Starts in"
+msgstr ""
+
+#: notices.php:139
+msgid "Planned finish in"
+msgstr ""
+
+#: notices.php:141
+msgid "View event"
+msgstr ""
+
+#: notices.php:142
+msgid "Add to calendar"
+msgstr ""
+
+#: notices.php:143
+msgid "Copied"
+msgstr ""
+
+#: notices.php:143
+msgid "Copy link"
+msgstr ""
+
+#: notices.php:149
+msgid "All times in"
+msgstr ""
+
+#. translators: %d is the refresh interval in seconds.
+#: notices.php:156
+#, php-format
+msgid "Refreshes every %d seconds"
+msgstr ""
