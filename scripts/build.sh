@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-slug=maintenance-status-for-librenms
+slug=dpeterson-maintenance-status-for-librenms
 out=$(realpath "${1:-.}")
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
